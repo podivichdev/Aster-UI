@@ -114,7 +114,7 @@ do
         Desc = "Starts on; has a longer description.",
         Flag = "Demo.Risky",
         Default = true,
-        Risky = true,
+        Tone = "Risky",
         Callback = function(on)
             print("[demo] risky:", on)
         end,

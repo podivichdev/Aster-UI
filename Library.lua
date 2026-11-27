@@ -1175,7 +1175,19 @@ local function card(tab, className, height, opts)
     return frame, frameStroke
 end
 
-local function titleDesc(parent, name, desc, rightReserve, metrics, risky)
+local TONE_KEYS = { risky = "Error", warning = "Warning" }
+
+local function titleTone(opts)
+    local tone = opts.Tone
+    if type(tone) == "string" then
+        local key = TONE_KEYS[string.lower(tone)]
+        if key then
+            return Theme[key]
+        end
+    end
+end
+
+local function titleDesc(parent, name, desc, rightReserve, metrics, tone)
     metrics = metrics or METRICS.Card
     local title, descLabel
     if desc then
@@ -1185,7 +1197,7 @@ local function titleDesc(parent, name, desc, rightReserve, metrics, risky)
             Size = UDim2.new(1, -(14 + rightReserve), 0, metrics.TitleHeight),
             Text = name,
             TextSize = metrics.TextSize,
-            TextColor3 = risky and Theme.Error or nil,
+            TextColor3 = tone,
             Parent = parent,
         })
         descLabel = label({
@@ -1203,7 +1215,7 @@ local function titleDesc(parent, name, desc, rightReserve, metrics, risky)
             Size = UDim2.new(1, -(14 + rightReserve), 1, 0),
             Text = name,
             TextSize = metrics.TextSize,
-            TextColor3 = risky and Theme.Error or nil,
+            TextColor3 = tone,
             Parent = parent,
         })
     end
@@ -1218,7 +1230,7 @@ local function beginElement(tab, opts, map, className, rightReserve, fallbackNam
     hoverStroke(frame, frameStroke)
     local title, descLabel
     if rightReserve then
-        title, descLabel = titleDesc(frame, opts.Name or fallbackName, opts.Desc, rightReserve, metrics, opts.Risky)
+        title, descLabel = titleDesc(frame, opts.Name or fallbackName, opts.Desc, rightReserve, metrics, titleTone(opts))
     end
     return opts, frame, frameStroke, height, title, descLabel
 end
@@ -1360,7 +1372,7 @@ function Tab:Label(opts)
         Text = Library._rich(opts.Text or ""),
         TextSize = 13,
         FontFace = Fonts.Regular,
-        TextColor3 = Library._color(opts.Color) or (opts.Risky and Theme.Error) or Theme.Muted,
+        TextColor3 = Library._color(opts.Color) or titleTone(opts) or Theme.Muted,
         RichText = true,
         LayoutOrder = self:_nextOrder(),
         Parent = self.List,
@@ -1424,7 +1436,7 @@ function Tab:Paragraph(opts)
     label({
         Size = UDim2.new(1, 0, 0, 14),
         Text = opts.Name or "",
-        TextColor3 = opts.Risky and Theme.Error or nil,
+        TextColor3 = titleTone(opts),
         LayoutOrder = 1,
         Parent = frame,
     })
@@ -1482,7 +1494,7 @@ local function rowButton(tab, opts)
         Padding = UDim.new(0, 6),
         Parent = row,
     })
-    local textColor = opts.Risky and Theme.Error or (primary and Theme.AccentDark or Theme.Text)
+    local textColor = titleTone(opts) or (primary and Theme.AccentDark or Theme.Text)
     if opts.Icon then
         local image = create("ImageLabel", {
             Size = UDim2.fromOffset(14, 14),
@@ -1563,13 +1575,13 @@ function Tab:Button(opts)
         hoverStroke(button, buttonStroke)
     end
 
-    local textColor = opts.Risky and Theme.Error or (primary and Theme.AccentDark or Theme.Text)
+    local textColor = titleTone(opts) or (primary and Theme.AccentDark or Theme.Text)
     local iconOffset = 0
     if opts.Icon then
         glowIcon(button, opts.Icon, primary and Theme.AccentDark or Theme.Accent, UDim2.new(0, 14, 0.5, 0))
         iconOffset = 26
     end
-    local title = titleDesc(button, opts.Name or "Button", opts.Desc, 30, nil, opts.Risky)
+    local title = titleDesc(button, opts.Name or "Button", opts.Desc, 30, nil, titleTone(opts))
     if iconOffset > 0 then
         for _, child in ipairs(button:GetChildren()) do
             if child:IsA("TextLabel") then
@@ -1777,7 +1789,7 @@ function Tab:Slider(opts)
         Size = UDim2.new(1, -120, 0, 18),
         Text = opts.Name or "Slider",
         TextSize = metrics.TextSize,
-        TextColor3 = opts.Risky and Theme.Error or nil,
+        TextColor3 = titleTone(opts),
         Parent = frame,
     })
 
@@ -2089,14 +2101,14 @@ function Tab:Dropdown(opts)
     })
     local titleLabel, descLabel
     if not stacked then
-        titleLabel, descLabel = titleDesc(header, opts.Name or "Dropdown", opts.Desc, 180, metrics, opts.Risky)
+        titleLabel, descLabel = titleDesc(header, opts.Name or "Dropdown", opts.Desc, 180, metrics, titleTone(opts))
     elseif stackTop > 2 then
         titleLabel = label({
             Position = UDim2.fromOffset(14, 1),
             Size = UDim2.new(1, -28, 0, 16),
             Text = opts.Name,
             TextSize = metrics.TextSize,
-            TextColor3 = opts.Risky and Theme.Error or nil,
+            TextColor3 = titleTone(opts),
             Parent = header,
         })
     end
@@ -3217,7 +3229,7 @@ function Tab:ColorPicker(opts)
         AutoButtonColor = false,
         Parent = frame,
     })
-    titleDesc(header, opts.Name or "Color", opts.Desc, 140, metrics, opts.Risky)
+    titleDesc(header, opts.Name or "Color", opts.Desc, 140, metrics, titleTone(opts))
 
     -- Closed, the row shows the hex code beside a rounded swatch.
     local swatch = create("Frame", {
@@ -3665,7 +3677,7 @@ function Tab:Progress(opts)
         Size = UDim2.new(1, -110, 0, 18),
         Text = opts.Name or "Progress",
         TextSize = metrics.TextSize,
-        TextColor3 = opts.Risky and Theme.Error or nil,
+        TextColor3 = titleTone(opts),
         Parent = frame,
     })
     if opts.Desc then
@@ -3775,7 +3787,7 @@ function Tab:OrderList(opts)
         Size = UDim2.new(1, 0, 0, 18),
         Text = name,
         TextSize = metrics.TextSize,
-        TextColor3 = opts.Risky and Theme.Error or nil,
+        TextColor3 = titleTone(opts),
         Visible = name ~= "",
         LayoutOrder = 1,
         Parent = frame,
@@ -9254,7 +9266,7 @@ local function buildGroupPanel(opts, window, parent, config)
         Text = opts.Name or "Groupbox",
         TextSize = 13,
         FontFace = Fonts.Bold,
-        TextColor3 = opts.Risky and Theme.Error or nil,
+        TextColor3 = titleTone(opts),
         ZIndex = 2,
         Parent = header,
     })
@@ -10203,8 +10215,9 @@ function Tab:ButtonRow(opts)
             safeCall(spec.Callback)
         end)
         text_.TextSize = 13
-        if spec.Risky or spec.Style == "Danger" then
-            tween(text_, { TextColor3 = Theme.Error }, 0)
+        local tone = titleTone(spec) or (spec.Style == "Danger" and Theme.Error)
+        if tone then
+            tween(text_, { TextColor3 = tone }, 0)
         elseif spec.Style == "Primary" then
             tween(button, { BackgroundColor3 = Theme.Accent, BackgroundTransparency = 0.12 }, 0)
             tween(text_, { TextColor3 = Theme.AccentDark }, 0)
@@ -11568,9 +11581,6 @@ function Tab:Status(opts)
     end
 
     local lastText = nil
-    if opts.Risky then
-        tween(keyLabel, { TextColor3 = Theme.Error }, 0)
-    end
     local function render(animate)
         keyLabel.Text = Library._rich(keyText())
         local value = handle.Value
@@ -11747,7 +11757,7 @@ function Tab:StatusList(opts)
         Size = UDim2.new(1, 0, 0, 16),
         Text = string.upper(tostring(opts.Name or "")),
         TextSize = 11,
-        TextColor3 = opts.Risky and Theme.Error or Theme.Muted,
+        TextColor3 = titleTone(opts) or Theme.Muted,
         Visible = tostring(opts.Name or "") ~= "",
         LayoutOrder = 1,
         Parent = frame,
@@ -12075,7 +12085,7 @@ function Tab:_mediaCard(opts, defaultHeight)
             Size = UDim2.new(1, -28, 0, metrics.TitleHeight),
             Text = opts.Name,
             TextSize = metrics.TextSize,
-            TextColor3 = opts.Risky and Theme.Error or nil,
+            TextColor3 = titleTone(opts),
             Parent = frame,
         })
         if opts.Desc then
@@ -12515,7 +12525,7 @@ function Tab:Table(opts)
             Size = UDim2.new(1, -28, 0, metrics.TitleHeight),
             Text = opts.Name,
             TextSize = metrics.TextSize,
-            TextColor3 = opts.Risky and Theme.Error or nil,
+            TextColor3 = titleTone(opts),
             Parent = frame,
         })
         if opts.Desc then

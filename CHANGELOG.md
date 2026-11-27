@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Library`: `Risky = true` on any row (`Toggle`, `Button`, `ButtonRow` entries, `Paragraph`, `Label`, `Slider`, `Stepper`, `Dropdown`, `Input`, `Keybind`, `ColorPicker`, `Progress`, `OrderList`, `Groupbox`, `Image`, `Viewport`, `Table`, `Status`, `StatusList`) draws its `Name` in `Theme.Error`, the same red as `Style = "Danger"`. Default `false`; the rest of the widget keeps its normal colors.
+
 - `Window`: the Home tab now opens on a **Details** sub-tab that keeps every Home card (profile, stats, server, links, executor), with an optional **Changelogs** sub-tab second. `Home.Details = { Name, Icon }` customizes the first (defaults `Details` / `layout-grid`); `Home.Changelogs = { Name, Icon, Entries = { ... }, Latest, Build }` adds the second (defaults `Changelogs` / `scroll-text`, and `Icon = "None"` removes the icon). Entries render as version cards with a `Tag` / `Date` / automatic `Latest` badge and bulleted changes; `Latest = false` disables the automatic badge, `Date` accepts a Unix timestamp or a string, a plain array of entries also works, and custom `Home.Pages` follow the Changelogs. `Window.Details` / `Window.Changelogs` (and `Window.Home.Details` / `Window.Home.Changelogs`) expose the sub-tab handles.
 
 - `Example.lua`: the Home tab now ships with a sample **Changelogs** — four versions, an automatic `Latest` badge on the newest, date badges on the older ones and a wrapped bullet.

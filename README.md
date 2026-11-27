@@ -197,6 +197,8 @@ All widgets live on a tab (or sub-tab) and return a handle. Pass `Flag = "SomeNa
 
 `Title`, `Description`, `CurrentValue` / `Value`, `CurrentOption`, `MultipleOptions`, `Values` and `Increment` are accepted as friendly aliases everywhere (`Title` → `Name`, `Desc` → `Name`'s desc field, `Value` → `Default`, `Step` → `Increment`, …).
 
+`Risky = true` on any row (and on each `ButtonRow` entry) draws the `Name` in `Theme.Error` — the red used by `Style = "Danger"` — while leaving the widget itself unchanged. Default `false`.
+
 ### Element helpers
 
 Every widget handle supports:

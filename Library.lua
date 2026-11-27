@@ -6007,6 +6007,26 @@ function Window:_overControl(point)
     return false
 end
 
+local MAX_TIP_WIDTH = 240
+
+local function tooltipWidth(body, text)
+    if text == "" then
+        return 0
+    end
+    local params = Instance.new("GetTextBoundsParams")
+    params.Text = text
+    params.Font = body.FontFace
+    params.Size = body.TextSize
+    params.Width = MAX_TIP_WIDTH
+    local ok, size = pcall(function()
+        return game:GetService("TextService"):GetTextBoundsAsync(params)
+    end)
+    if not ok or typeof(size) ~= "Vector2" then
+        return MAX_TIP_WIDTH
+    end
+    return math.clamp(math.ceil(size.X), 0, MAX_TIP_WIDTH)
+end
+
 function Window:_tooltipCard()
     if self._tip then
         return self._tip
@@ -6070,14 +6090,15 @@ function Window:_tooltipCard()
         AutomaticSize = Enum.AutomaticSize.X,
         TextSize = 13,
         FontFace = Fonts.Bold,
-        TextTruncate = Enum.TextTruncate.None,
+        TextTruncate = Enum.TextTruncate.AtEnd,
         LayoutOrder = 2,
         Parent = head,
     })
+    create("UISizeConstraint", { MaxSize = Vector2.new(MAX_TIP_WIDTH - 20, math.huge), Parent = title })
     outline(title)
     local body = label({
         Size = UDim2.fromOffset(0, 0),
-        AutomaticSize = Enum.AutomaticSize.XY,
+        AutomaticSize = Enum.AutomaticSize.Y,
         TextSize = 12,
         FontFace = Fonts.Medium,
         TextWrapped = true,
@@ -6088,7 +6109,6 @@ function Window:_tooltipCard()
         Parent = panel,
     })
     outline(body)
-    create("UISizeConstraint", { MaxSize = Vector2.new(240, math.huge), Parent = body })
     local function fit()
         local scale = math.max(tipScale.Scale, 0.01)
         local size = panel.AbsoluteSize / scale
@@ -6170,6 +6190,15 @@ function Window:_showTooltip(element, touch)
         return
     end
     local tip = self:_tooltipCard()
+    tip.Body.Text = text or ""
+    tip.Body.Visible = text ~= nil and text ~= ""
+    element._tipRequest = (element._tipRequest or 0) + 1
+    local request = element._tipRequest
+    local width = tooltipWidth(tip.Body, tip.Body.Text)
+    if element._tipRequest ~= request or element._destroyed or self._destroyed
+        or not self.Open or self.Minimized then
+        return
+    end
     tip.Title.Text = titleText or ""
     tip.Title.Visible = titleText ~= nil and titleText ~= ""
     tip.Icon.Visible = iconName ~= nil
@@ -6177,8 +6206,7 @@ function Window:_showTooltip(element, touch)
         applyIcon(tip.Icon, iconName)
     end
     tip.Head.Visible = tip.Title.Visible or iconName ~= nil
-    tip.Body.Text = text or ""
-    tip.Body.Visible = text ~= nil and text ~= ""
+    tip.Body.Size = UDim2.fromOffset(width, 0)
     tip.Fit()
     tip.Body.TextColor3 = Theme.Text
     tip.Scale.Scale = math.max(self.Scale.Scale, 0.75)
@@ -6199,6 +6227,9 @@ function Window:_showTooltip(element, touch)
 end
 
 function Window:_hideTooltip(element)
+    if element then
+        element._tipRequest = (element._tipRequest or 0) + 1
+    end
     local tip = self._tip
     if not tip or not tip.Shown or (element and self._tipOwner ~= element) then
         return

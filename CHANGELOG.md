@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Library`: fixed long tooltips clipping after the first words. The body now measures its wrapped width against a 240px cap and grows in height with `AutomaticSize.Y` instead of relying on `AutomaticSize.XY`, which could not wrap before the size cap was applied; long titles are capped with `TextTruncate.AtEnd`.
+
 - `Library`: `Tone = "Risky"` / `Tone = "Warning"` on any row (`Toggle`, `Button`, `ButtonRow` entries, `Paragraph`, `Label`, `Slider`, `Stepper`, `Dropdown`, `Input`, `Keybind`, `ColorPicker`, `Progress`, `OrderList`, `Groupbox`, `Image`, `Viewport`, `Table`, `StatusList`) draws its `Name` in `Theme.Error` / `Theme.Warning`, the same colors used by `Style = "Danger"` and the warning status tone. Only one tone at a time; default `"None"`, and the rest of the widget keeps its normal colors. `Tab:Status` keeps its existing `Tone` (value/health colour) unchanged.
 
 - `Window`: the Home tab now opens on a **Details** sub-tab that keeps every Home card (profile, stats, server, links, executor), with an optional **Changelogs** sub-tab second. `Home.Details = { Name, Icon }` customizes the first (defaults `Details` / `layout-grid`); `Home.Changelogs = { Name, Icon, Entries = { ... }, Latest, Build }` adds the second (defaults `Changelogs` / `scroll-text`, and `Icon = "None"` removes the icon). Entries render as version cards with a `Tag` / `Date` / automatic `Latest` badge and bulleted changes; `Latest = false` disables the automatic badge, `Date` accepts a Unix timestamp or a string, a plain array of entries also works, and custom `Home.Pages` follow the Changelogs. `Window.Details` / `Window.Changelogs` (and `Window.Home.Details` / `Window.Home.Changelogs`) expose the sub-tab handles.

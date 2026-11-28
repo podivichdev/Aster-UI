@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Library`: fixed mouse-button keybinds (`MB1` / `MB2` / `MB3`, saved as `MouseButton1/2/3`) failing to load from configs — they silently reverted to `None` because `Keybinds.Resolve` indexed `Enum.KeyCode` with the name before trying `Enum.UserInputType`, and Luau throws on unknown enum members. `Resolve` now looks names up through prebuilt `Enum:GetEnumItems()` maps (no dynamic indexing), so saved mouse buttons restore and fire; string defaults and `Window:SetKeybind("MouseButton2")` no longer error either.
+
 - `Library`: fixed long tooltips clipping after the first words. The body now measures its wrapped width against a 240px cap and grows in height with `AutomaticSize.Y` instead of relying on `AutomaticSize.XY`, which could not wrap before the size cap was applied; long titles are capped with `TextTruncate.AtEnd`.
 
 - `Library`: `Tone = "Risky"` / `Tone = "Warning"` on any row (`Toggle`, `Button`, `ButtonRow` entries, `Paragraph`, `Label`, `Slider`, `Stepper`, `Dropdown`, `Input`, `Keybind`, `ColorPicker`, `Progress`, `OrderList`, `Groupbox`, `Image`, `Viewport`, `Table`, `StatusList`) draws its `Name` in `Theme.Error` / `Theme.Warning`, the same colors used by `Style = "Danger"` and the warning status tone. Only one tone at a time; default `"None"`, and the rest of the widget keeps its normal colors. `Tab:Status` keeps its existing `Tone` (value/health colour) unchanged.

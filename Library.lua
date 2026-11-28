@@ -1071,6 +1071,19 @@ local Keybinds = {
     },
 }
 
+-- Never index an Enum with a dynamic string: Luau throws on unknown members.
+local function enumNameMap(enum)
+    local map = {}
+    for _, item in ipairs(enum:GetEnumItems()) do
+        map[item.Name] = item
+    end
+    return map
+end
+
+local KEYCODE_BY_NAME = enumNameMap(Enum.KeyCode)
+local USERINPUTTYPE_BY_NAME = enumNameMap(Enum.UserInputType)
+KEYCODE_BY_NAME.Unknown = Enum.KeyCode.None -- alias used by hand-written/legacy configs
+
 function Keybinds.FromInput(input)
     if input.UserInputType == Enum.UserInputType.Keyboard then
         return input.KeyCode
@@ -1083,23 +1096,30 @@ end
 
 function Keybinds.Resolve(value)
     if typeof(value) == "EnumItem" then
-        if value.EnumType == Enum.UserInputType and not Keybinds.Mouse[value] then
-            return nil
+        if value.EnumType == Enum.KeyCode then
+            return value
         end
-        return value
+        if value.EnumType == Enum.UserInputType and Keybinds.Mouse[value] then
+            return value
+        end
+        return nil
     end
     if type(value) ~= "string" then
         return nil
     end
-    local key = Enum.KeyCode[value]
+    local key = KEYCODE_BY_NAME[value]
     if key then
         return key
     end
-    local inputType = Enum.UserInputType[value]
+    local alias = Keybinds.Aliases[value] or Keybinds.Aliases[string.upper(value)]
+    if alias then
+        return alias
+    end
+    local inputType = USERINPUTTYPE_BY_NAME[value]
     if inputType and Keybinds.Mouse[inputType] then
         return inputType
     end
-    return Keybinds.Aliases[value] or Keybinds.Aliases[string.upper(value)]
+    return nil
 end
 
 local function safeCall(callback, ...)

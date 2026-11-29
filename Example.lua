@@ -9,7 +9,7 @@ local Window = Aster:CreateWindow({
     LoadingSubtitle = "Loading example…",
     ToggleUIKeybind = "RightControl",
     Icon = "None",
-    Theme = "Cybrion",
+    Theme = "Mono",
     Weather = "Matrix",
     Backdrop = { Dim = true },
     AlwaysOnTop = true,
@@ -307,11 +307,11 @@ do
     LookRight:Dropdown({
         Name = "Theme preset",
         Options = {
-            "Cybrion", "Midnight", "Ocean", "Rose", "Emerald", "Amber",
+            "Jade", "Midnight", "Ocean", "Rose", "Emerald", "Amber",
             "Mono", "Nebula", "Synthwave", "Sakura", "Velvet", "Crimson",
             "Sunset", "Gold", "Cyber", "Toxic", "Matcha", "Aurora", "Frost", "Abyss",
         },
-        Default = "Cybrion",
+        Default = "Mono",
         Callback = function(value)
             if Aster.SetTheme then
                 Aster:SetTheme(value)

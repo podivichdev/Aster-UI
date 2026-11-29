@@ -68,7 +68,7 @@ See [`Example.lua`](./Example.lua) for a full demo.
 | `ForceCheckbox` | bool | Renders every `Toggle` as a checkbox instead of a switch, like Obsidian's `Library.ForceCheckbox`. Module-wide; switching it converts live toggles in place (Interface Manager's **Toggle Style** dropdown, `Aster:SetForceCheckbox(bool)`, or a loaded config). Default `false` (can also be preset as `Aster.ForceCheckbox = true`). |
 | `KeybindMenu` | bool | Starts the floating Keybind Menu open. Like Obsidian's keybind frame it is hidden by default; open it with `Window:SetKeybindMenu(bool)`, `Window:ToggleKeybindMenu()`, the Interface Manager's **Keybind Menu** toggle, or `Aster.KeybindFrame.Visible = true`. |
 | `Size` | `UDim2` | Default `760x520`. |
-| `Theme` / `DefaultTheme` | string | Theme name from `Aster.ThemePresets`. Default `"Cybrion"`. |
+| `Theme` / `DefaultTheme` | string | Theme name from `Aster.ThemePresets`. Default `"Mono"`. |
 | `Weather` | string | Backdrop weather: `Snow`, `Rain`, `Hell Fire`, `Sakura`, `Fireflies`, `Matrix`, `None`. Default `Matrix`. |
 | `ConfigurationSaving` | table | `{ FolderName, FileName }` — config folder (needs the executor file API). |
 | `ToggleButton` | table | Floating toggle button: `{ Platform = "Mobile" / "Both", Icon }`. |
@@ -323,7 +323,7 @@ manager:Refresh()                    -- pull the rows back in line with Window
 
 ## Themes
 
-Built-in presets (see `Aster.ThemePresets` for the full list and exact colors): `Cybrion` (default), `Midnight`, `Nebula`, `Synthwave`, `Sakura`, `Velvet`, `Rose`, `Crimson`, `Sunset`, `Amber`, `Gold` and more.
+Built-in presets (see `Aster.ThemePresets` for the full list and exact colors): `Mono` (default), `Jade`, `Midnight`, `Nebula`, `Synthwave`, `Sakura`, `Velvet`, `Rose`, `Crimson`, `Sunset`, `Amber`, `Gold` and more. The theme manager lists them alphabetically.
 
 ```lua
 Aster:SetTheme("Midnight")

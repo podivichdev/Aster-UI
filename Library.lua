@@ -178,16 +178,16 @@ local function finishElement(tab, opts, element, frame, kind)
 end
 
 Library.Theme = {
-    Background = Color3.fromRGB(12, 14, 12),
-    Surface = Color3.fromRGB(16, 20, 17),
-    Surface2 = Color3.fromRGB(22, 28, 23),
-    Surface3 = Color3.fromRGB(32, 44, 34),
-    Stroke = Color3.fromRGB(28, 44, 31),
-    StrokeHover = Color3.fromRGB(50, 105, 65),
-    Accent = Color3.fromRGB(50, 230, 150),
-    AccentDark = Color3.fromRGB(12, 28, 18),
-    Text = Color3.fromRGB(235, 248, 238),
-    Muted = Color3.fromRGB(115, 145, 125),
+    Background = Color3.fromRGB(16, 16, 17),
+    Surface = Color3.fromRGB(20, 20, 21),
+    Surface2 = Color3.fromRGB(25, 25, 26),
+    Surface3 = Color3.fromRGB(40, 40, 42),
+    Stroke = Color3.fromRGB(38, 38, 40),
+    StrokeHover = Color3.fromRGB(84, 84, 88),
+    Accent = Color3.fromRGB(236, 236, 240),
+    AccentDark = Color3.fromRGB(20, 20, 22),
+    Text = Color3.fromRGB(234, 234, 236),
+    Muted = Color3.fromRGB(122, 122, 128),
     Warning = Color3.fromRGB(240, 190, 75),
     Success = Color3.fromRGB(50, 230, 150),
     Error = Color3.fromRGB(245, 85, 85),
@@ -219,7 +219,7 @@ local function preset(background, surface, surface2, surface3, strokeColor, stro
 end
 
 Library.ThemePresets = {
-    Cybrion = preset({ 12, 14, 12 }, { 16, 20, 17 }, { 22, 28, 23 }, { 32, 44, 34 }, { 28, 44, 31 }, { 50, 105, 65 }, { 50, 230, 150 }, { 12, 28, 18 }, { 235, 248, 238 }, { 115, 145, 125 }),
+    Jade = preset({ 12, 14, 12 }, { 16, 20, 17 }, { 22, 28, 23 }, { 32, 44, 34 }, { 28, 44, 31 }, { 50, 105, 65 }, { 50, 230, 150 }, { 12, 28, 18 }, { 235, 248, 238 }, { 115, 145, 125 }),
     Midnight = preset({ 15, 18, 26 }, { 18, 22, 31 }, { 22, 26, 37 }, { 37, 44, 60 }, { 34, 40, 55 }, { 70, 84, 112 }, { 128, 160, 246 }, { 14, 18, 30 }, { 228, 232, 242 }, { 116, 126, 148 }),
     Ocean = preset({ 12, 20, 24 }, { 15, 24, 29 }, { 18, 29, 35 }, { 31, 48, 56 }, { 29, 44, 52 }, { 58, 92, 104 }, { 110, 214, 222 }, { 10, 24, 28 }, { 226, 238, 240 }, { 108, 134, 140 }),
     Rose = preset({ 22, 15, 18 }, { 27, 18, 22 }, { 32, 21, 26 }, { 48, 34, 40 }, { 45, 30, 37 }, { 98, 64, 78 }, { 246, 160, 186 }, { 30, 14, 20 }, { 240, 228, 232 }, { 138, 112, 120 }),
@@ -250,8 +250,8 @@ Library.ThemePresets = {
     Coffee = preset({ 20, 16, 13 }, { 25, 20, 16 }, { 30, 24, 19 }, { 48, 39, 31 }, { 45, 36, 29 }, { 104, 82, 62 }, { 214, 170, 124 }, { 32, 22, 12 }, { 240, 230, 218 }, { 142, 124, 108 }),
 }
 
-Library.ThemeName = "Cybrion"
-Library.DefaultTheme = "Cybrion"
+Library.ThemeName = "Mono"
+Library.DefaultTheme = "Mono"
 
 Library.Assets = {
     Shadow = "rbxassetid://6014261993",
@@ -10681,30 +10681,12 @@ function Tab:ConfigManager(opts)
     return manager
 end
 
-local PRESET_ORDER = {
-    "Cybrion", "Midnight", "Nebula", "Synthwave", "Sakura", "Velvet", "Rose", "Crimson", "Sunset", "Amber", "Gold",
-    "Cyber", "Toxic", "Matcha", "Emerald", "Aurora", "Ocean", "Frost", "Abyss", "Mono",
-    "Halloween", "Haunted", "Christmas", "Valentine", "Lunar", "Tropical", "Dracula", "Coffee",
-}
-
 local function presetNames()
-    local names, seen = {}, {}
-    for _, name in ipairs(PRESET_ORDER) do
-        if Library.ThemePresets[name] then
-            table.insert(names, name)
-            seen[name] = true
-        end
-    end
-    local extra = {}
+    local names = {}
     for name in pairs(Library.ThemePresets) do
-        if not seen[name] then
-            table.insert(extra, name)
-        end
-    end
-    table.sort(extra)
-    for _, name in ipairs(extra) do
         table.insert(names, name)
     end
+    table.sort(names)
     return names
 end
 

@@ -10738,7 +10738,7 @@ function Tab:ThemeManager(opts)
         weather = host:Dropdown({
             Name = "Weather",
             Options = { "Snow", "Rain", "Hell Fire", "Sakura", "Fireflies", "Matrix", "None" },
-            Default = labels[window.Weather] or "Matrix",
+            Default = labels[window.Weather] or "Snow",
             AllowNone = false,
             Callback = function(name)
                 if name then
@@ -19522,7 +19522,7 @@ function Window:_buildBackdrop(opts)
     self._dimLevel = self._backdropDim and 1 or 0
     self._weatherDensity = math.clamp(tonumber(opts.Density) or 1, 0, 3)
     self._weatherSpeed = math.clamp(tonumber(opts.Speed) or 1, 0.1, 3)
-    self.Weather = weatherName(opts.Weather == nil and "Matrix" or opts.Weather)
+    self.Weather = weatherName(opts.Weather == nil and "Snow" or opts.Weather)
     self.WeatherMode = "Screen"
     self:SetWeatherMode(opts.Mode)
     self:_rebuildWeather()

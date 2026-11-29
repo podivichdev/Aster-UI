@@ -10,7 +10,7 @@ local Window = Aster:CreateWindow({
     ToggleUIKeybind = "RightControl",
     Icon = "None",
     Theme = "Mono",
-    Weather = "Matrix",
+    Weather = "Snow",
     Backdrop = { Dim = true },
     AlwaysOnTop = true,
     AutoTranslate = false,
@@ -324,7 +324,7 @@ do
     LookRight:Dropdown({
         Name = "Weather",
         Options = { "Snow", "Rain", "Hell Fire", "Sakura", "Fireflies", "Matrix", "None" },
-        Default = "Matrix",
+        Default = "Snow",
         Callback = function(value)
             if Window.SetWeather then
                 Window:SetWeather(value)

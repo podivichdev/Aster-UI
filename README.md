@@ -69,7 +69,7 @@ See [`Example.lua`](./Example.lua) for a full demo.
 | `KeybindMenu` | bool | Starts the floating Keybind Menu open. Like Obsidian's keybind frame it is hidden by default; open it with `Window:SetKeybindMenu(bool)`, `Window:ToggleKeybindMenu()`, the Interface Manager's **Keybind Menu** toggle, or `Aster.KeybindFrame.Visible = true`. |
 | `Size` | `UDim2` | Default `760x520`. |
 | `Theme` / `DefaultTheme` | string | Theme name from `Aster.ThemePresets`. Default `"Mono"`. |
-| `Weather` | string | Backdrop weather: `Snow`, `Rain`, `Hell Fire`, `Sakura`, `Fireflies`, `Matrix`, `None`. Default `Matrix`. |
+| `Weather` | string | Backdrop weather: `Snow`, `Rain`, `Hell Fire`, `Sakura`, `Fireflies`, `Matrix`, `None`. Default `Snow`. |
 | `ConfigurationSaving` | table | `{ FolderName, FileName }` — config folder (needs the executor file API). |
 | `ToggleButton` | table | Floating toggle button: `{ Platform = "Mobile" / "Both", Icon }`. |
 | `OpenButton` | table / bool | On-screen open button (mobile gets one by default). |
